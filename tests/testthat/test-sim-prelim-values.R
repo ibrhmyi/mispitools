@@ -133,8 +133,9 @@ test_that("migrants ages and heights", {
   expect_equal(stats::sd(poi$Height), 15, tolerance = 0.03)
 
   mp <- sim_mp_prelim("migrants", numsims = n_big)
-  # sim_mp_prelim draws ages 1..9 for migrants
-  expect_setequal(unique(mp$Age), 1:9)
+  # same age range as the POI side, so the two databases can be compared
+  expect_setequal(unique(mp$Age), 4:70)
+  expect_equal(mean(mp$Age), 37, tolerance = 0.02)
   expect_equal(mean(mp$Height), 170, tolerance = 0.005)
   expect_equal(stats::sd(mp$Height), 15, tolerance = 0.03)
 })
